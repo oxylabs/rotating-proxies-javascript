@@ -1,4 +1,4 @@
-# Rotating-Proxies-with-JavaScript
+# Rotating Proxies With JavaScript
 
 [![Oxylabs promo code](https://raw.githubusercontent.com/oxylabs/product-integrations/refs/heads/master/Affiliate-Universal-1090x275.png)](https://oxylabs.io/pages/gitoxy?utm_source=github&utm_medium=referral&utm_content=rotating-proxies-javascript&utm_campaign=banner&groupid=877)
 
@@ -10,10 +10,28 @@
 
 [<img src="https://img.shields.io/static/v1?label=&message=JavaScript&color=brightgreen" />](https://github.com/topics/javascript) [<img src="https://img.shields.io/static/v1?label=&message=Web%20Scraping&color=important" />](https://github.com/topics/web-scraping) [<img src="https://img.shields.io/static/v1?label=&message=Rotating%20Proxies&color=blueviolet" />](https://github.com/topics/rotating-proxies)
 
+- [What is proxy rotation?](#what-is-proxy-rotation)
 - [Requirements](#requirements)
-- [Finding Current IP Aaddress](#finding-current-ip-aaddress)
-- [Using Proxy](#using-proxy)
+- [Finding Current IP Address](#finding-current-ip-address)
+- [Using a Proxy](#using-a-proxy)
 - [Rotating Multiple Proxies](#rotating-multiple-proxies)
+- [Practical use cases](#practical-use-cases)
+- [Why choose Oxylabs?](#why-choose-oxylabs)
+- [FAQ](#faq)
+- [Learn more](#learn-more)
+- [Contacts](#contacts)
+
+## What is proxy rotation?
+
+Proxy rotation means sending consecutive requests through different IP addresses instead of
+hammering a target from one. Without it, a long run makes every request look like it came from the
+same machine, and most sites eventually start rate-limiting that machine.
+
+In JavaScript there are two ways to get there. Keep a list of proxies and pick a different one per
+request, which is what this tutorial does with Axios — you control exactly which address is used
+and when. Or point every request at a rotating entry node and let the provider change the exit IP
+for you, which needs no list and no rotation logic at all. Oxylabs
+[Residential Proxies](https://oxylabs.io/products/residential-proxy-pool?utm_source=github&utm_medium=referral&utm_content=rotating-proxies-javascript&groupid=877) work the second way by default.
 
 ## Requirements
 
@@ -190,3 +208,58 @@ const response = await axios.get(url, {
 ```
 
 For the complete code, please see the [rotating_proxies.js](rotating_proxies.js) file.
+
+## Practical use cases
+
+| Use case | What it covers |
+| --- | --- |
+| Finding your own IP | A baseline request with Axios, so later changes are visible |
+| A single proxy | One Axios request routed through a proxy with username and password |
+| A proxy list | Several addresses held in an array and used in turn |
+| Rotation | A different exit IP per request, rather than one address for the whole run |
+| Verification | Each response printing the IP it came from, confirming rotation works |
+| Reusing the pattern | The same approach adapted to other HTTP clients than Axios |
+
+## Why choose Oxylabs?
+
+- **One of the largest proxy pools on the market:** 175M+ residential IPs across 195 countries, with country, city, state, ZIP, ASN and coordinate-level targeting.
+- **Protocols you already use:** HTTP, HTTPS and SOCKS5, authenticated with a username and password or by whitelisting your IP.
+- **Stability you can plan around:** an average 99.9% uptime, with 24/7 system maintenance by in-house engineers.
+- **Ethically sourced:** the residential pool is built from informed, consenting participants, and Oxylabs is a founding member of the Ethical Web Data Collection Initiative.
+- **Support around the clock:** 24/7 support, trusted by 15,000+ clients globally.
+
+To evaluate our products before purchasing, you may request a free trial by submitting an inquiry. Free trials are subject to approval and involve no upfront commitment.
+
+## FAQ
+
+### Do I need to write rotation logic myself?
+
+Not with a rotating endpoint — every request through it leaves from a different IP already. Write it yourself when you hold a fixed list of addresses, or when you want deliberate control over which address serves which request.
+
+### How do I keep the same IP for several requests?
+
+Use a sticky session instead of the rotating entry node. Sessions are requested through the proxy username and hold one exit IP for a set period, which matters when a site ties a login or a shopping basket to the address it was created from.
+
+### Does this work with libraries other than Axios?
+
+Yes. Axios is used here because the proxy configuration is a single object, but the pattern — pick an address, attach credentials, send — is the same for `node-fetch`, `got` and the built-in `http` module. See [proxies with node-fetch](https://github.com/oxylabs/proxies-with-node-fetch) for that variant.
+
+### How often should the IP change?
+
+As often as the target's own limits require, and no more. Rotating on every single request is wasteful when a site is relaxed, and it breaks anything that depends on session continuity. Start with one address per session and tighten only when you see rate limiting.
+
+### Why is my proxied request failing to authenticate?
+
+Most often the credentials are in the URL rather than in the client's proxy configuration, or the proxy user has not been created in the [Oxylabs Dashboard](https://dashboard.oxylabs.io/?utm_source=github&utm_medium=referral&utm_content=rotating-proxies-javascript&groupid=877) yet. Check the exit IP with `https://ip.oxylabs.io/location` before debugging anything further up the stack.
+
+## Learn more
+
+- [Web API](https://oxylabs.io/products/web-api?utm_source=github&utm_medium=referral&utm_content=rotating-proxies-javascript&groupid=877) — managed fetching, rendering and parsing, and its [documentation](https://developers.oxylabs.io/products/web-api?utm_source=github&utm_medium=referral&utm_content=rotating-proxies-javascript&groupid=877)
+- [Residential Proxies](https://oxylabs.io/products/residential-proxy-pool?utm_source=github&utm_medium=referral&utm_content=rotating-proxies-javascript&groupid=877), [Datacenter Proxies](https://oxylabs.io/products/datacenter-proxies?utm_source=github&utm_medium=referral&utm_content=rotating-proxies-javascript&groupid=877) and the [proxy rotator](https://oxylabs.io/resources/integrations?utm_source=github&utm_medium=referral&utm_content=rotating-proxies-javascript&groupid=877)
+- [Proxies with node-fetch](https://github.com/oxylabs/proxies-with-node-fetch) and [proxy integration guides](https://github.com/oxylabs/proxy-integrations)
+- [Pricing](https://oxylabs.io/pricing/residential-proxy-pool?utm_source=github&utm_medium=referral&utm_content=rotating-proxies-javascript&groupid=877)
+- [Web scraping tutorials](https://github.com/oxylabs/web-scraping-tutorials) — the full index of Oxylabs tutorial repositories
+
+## Contacts
+
+If you have questions or need support, reach out at [support@oxylabs.io](mailto:support@oxylabs.io), through live chat on the [Oxylabs Dashboard](https://dashboard.oxylabs.io/?utm_source=github&utm_medium=referral&utm_content=rotating-proxies-javascript&groupid=877), or join our [Discord community](https://discord.gg/Pds3gBmKMH). You can also watch on [YouTube](https://www.youtube.com/@oxylabs) and follow Oxylabs on [GitHub](https://github.com/oxylabs). For enterprise inquiries, contact your dedicated account manager.
